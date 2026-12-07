@@ -51,25 +51,28 @@ export const PartnersStrip: React.FC = () => {
   return (
     <section
       aria-label="Trusted P&I Clubs and Maritime Partners"
-      className="bg-white border-b border-[#dbdfe2]/60 py-8 sm:py-10"
+      className="bg-white pt-10 sm:pt-14 pb-4"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-center lg:grid lg:grid-cols-5 gap-x-6 gap-y-4 sm:gap-8 lg:justify-items-center">
-          {MARITIME_PARTNERS.map((partner, idx) => (
-            <motion.div
-              key={partner.name}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.45, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center gap-2 text-[#8197a5] hover:text-[#084681] transition-colors duration-200 select-none"
-            >
-              {partner.mark}
-              <span className="font-display font-bold text-sm sm:text-base tracking-tight whitespace-nowrap">
-                {partner.name}
-              </span>
-            </motion.div>
-          ))}
+        <div className="border-y border-[#dbdfe2]/80 py-7 sm:py-8">
+          <div className="flex flex-wrap items-center justify-center lg:grid lg:grid-cols-5 gap-x-6 gap-y-4 sm:gap-8 lg:justify-items-center">
+            {MARITIME_PARTNERS.map((partner, idx) => (
+              <motion.div
+                key={partner.name}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                whileHover={{ y: -2 }}
+                transition={{ duration: 0.45, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                className="flex items-center gap-2.5 text-[#8197a5] hover:text-[#084681] transition-colors duration-200 select-none"
+              >
+                {partner.mark}
+                <span className="font-display font-bold text-sm sm:text-base tracking-tight whitespace-nowrap">
+                  {partner.name}
+                </span>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -24,11 +24,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreServices }) =
   });
 
   // Independent ocean water depth parallax vs container vessel forward advance
-  const waterParallaxY = useTransform(smoothProgress, [0, 1], ['0%', '16%']);
-  const shipTranslateX = useTransform(smoothProgress, [0, 1], ['0%', '-8%']);
-  const shipTranslateY = useTransform(smoothProgress, [0, 1], ['0%', '6%']);
-  const shipScale = useTransform(smoothProgress, [0, 1], [1.03, 1.14]);
-  const watermarkY = useTransform(smoothProgress, [0, 1], ['0%', '-12%']);
+  const waterParallaxY = useTransform(smoothProgress, [0, 1], ['0%', '14%']);
+  const shipTranslateX = useTransform(smoothProgress, [0, 1], ['0%', '-4%']);
+  const shipTranslateY = useTransform(smoothProgress, [0, 1], ['0%', '5%']);
+  const shipScale = useTransform(smoothProgress, [0, 1], [1.02, 1.1]);
+  const watermarkY = useTransform(smoothProgress, [0, 1], ['0%', '-10%']);
   const contentY = useTransform(smoothProgress, [0, 1], ['0%', '8%']);
 
   return (
@@ -37,12 +37,36 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreServices }) =
       ref={heroRef}
       className="relative bg-[#084681] overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 md:pt-40 md:pb-28 md:min-h-[680px] lg:min-h-[720px] flex items-center"
     >
-      {/* Background Ocean Depth Layer + Advancing Container Ship Visual */}
+      {/* Background Ocean Depth Layer + Original Horizontal Container Ship Visual */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Deep water depth layer exhibiting slower counter-parallax & subtle ocean contour lines */}
+        {/* Container vessel advancing leftwards on scroll with calm sea swell motion */}
+        <motion.div
+          style={{
+            x: shipTranslateX,
+            y: shipTranslateY,
+            scale: shipScale,
+          }}
+          className="absolute -inset-x-6 -inset-y-4 will-change-transform"
+        >
+          <motion.div
+            animate={{ y: [0, -5, 0] }}
+            transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="w-full h-full"
+          >
+            <MaritimeImage
+              src={IMAGES.heroOriginalVessel}
+              alt="Top-down aerial view of a container ship cutting through deep blue waters with white wake"
+              className="w-full h-full"
+              objectPosition="82% center"
+              fallbackTitle="TIPIC Maritime Operations"
+            />
+          </motion.div>
+        </motion.div>
+
+        {/* Deep water depth contour layer exhibiting subtle counter-parallax */}
         <motion.div
           style={{ y: waterParallaxY }}
-          className="absolute -inset-y-12 inset-x-0 opacity-25 will-change-transform"
+          className="absolute -inset-y-12 inset-x-0 opacity-20 will-change-transform"
           aria-hidden="true"
         >
           <svg viewBox="0 0 1440 800" className="w-full h-full object-cover" fill="none">
@@ -53,36 +77,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreServices }) =
           </svg>
         </motion.div>
 
-        {/* Container vessel advancing diagonally on scroll with calm sea swell motion */}
-        <motion.div
-          style={{
-            x: shipTranslateX,
-            y: shipTranslateY,
-            scale: shipScale,
-          }}
-          className="absolute inset-y-0 right-0 w-full lg:w-[68%] h-full will-change-transform"
-        >
-          <motion.div
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-full h-full"
-          >
-            <MaritimeImage
-              src={IMAGES.heroVessel}
-              alt="Container vessel cutting through deep Mediterranean waters with white wake"
-              className="w-full h-full opacity-90"
-              objectPosition="center center"
-              fallbackTitle="TIPIC Maritime Operations"
-            />
-          </motion.div>
-        </motion.div>
-
-        {/* Indigo Dye gradient blend from left to right */}
+        {/* Subtle Indigo Dye left-side readability scrim keeping the ship vibrant */}
         <div
           className="hidden lg:block absolute inset-0"
           style={{
             background:
-              'linear-gradient(95deg, #084681 0%, #084681 36%, rgba(8,70,129,0.88) 54%, rgba(8,70,129,0.28) 78%, rgba(8,70,129,0.18) 100%)',
+              'linear-gradient(95deg, rgba(8,70,129,0.72) 0%, rgba(8,70,129,0.48) 38%, rgba(8,70,129,0.16) 56%, rgba(8,70,129,0) 76%)',
           }}
         />
         {/* Mobile & tablet contrast scrim ensuring crisp white text legibility over wake foam */}
@@ -90,17 +90,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreServices }) =
           className="lg:hidden absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(8,70,129,0.92) 0%, rgba(8,70,129,0.85) 60%, rgba(8,70,129,0.62) 100%)',
+              'linear-gradient(180deg, rgba(8,70,129,0.88) 0%, rgba(8,70,129,0.78) 60%, rgba(8,70,129,0.55) 100%)',
           }}
         />
         {/* Subtle bottom atmospheric scrim */}
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#084681]/75 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#084681]/45 to-transparent" />
       </div>
 
-      {/* Bottom-right low-opacity TIPIC shield crest watermark with subtle parallax */}
+      {/* Mobile-only SVG watermark (desktop already displays the original baked crest watermark in the bottom-right corner) */}
       <motion.div
         style={{ y: watermarkY }}
-        className="pointer-events-none absolute -bottom-8 right-4 sm:right-12 lg:right-16 opacity-[0.14] will-change-transform"
+        className="lg:hidden pointer-events-none absolute -bottom-8 right-4 sm:right-12 opacity-[0.14] will-change-transform"
         aria-hidden="true"
       >
         <TipicLogo variant="watermark" className="w-32 h-36 sm:w-48 sm:h-52" />

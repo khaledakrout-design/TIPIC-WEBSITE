@@ -69,6 +69,7 @@ export interface NewsArticle {
 }
 
 export const IMAGES = {
+  heroOriginalVessel: '/src/assets/images/hero_original_vessel.jpg',
   heroVessel: '/src/assets/images/hero_container_vessel_1796504916488.jpg',
   shipBow: '/src/assets/images/ship_bow_containers_1796504916611.jpg',
   portSunset: '/src/assets/images/port_terminal_sunset_1796504916974.jpg',
