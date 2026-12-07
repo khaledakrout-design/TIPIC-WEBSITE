@@ -109,7 +109,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreServices }) =
       {/* Foreground Content */}
       <motion.div
         style={{ y: contentY }}
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full"
+        className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full"
       >
         <div className="max-w-2xl">
           <motion.h1
@@ -141,7 +141,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreServices }) =
             <MagneticButton
               type="button"
               onClick={onExploreServices}
-              className="inline-flex items-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl bg-[#63c6e4] hover:bg-[#4db7d8] text-white font-display font-semibold text-sm tracking-tight transition-colors duration-200 shadow-lg shadow-[#063665]/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-none bg-[#63c6e4] hover:bg-[#4db7d8] text-white font-display font-semibold text-sm tracking-tight transition-colors duration-200 shadow-lg shadow-[#063665]/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap shrink-0"
             >
               <span>Explore Services</span>
               <ChevronRight className="w-4 h-4" aria-hidden="true" />

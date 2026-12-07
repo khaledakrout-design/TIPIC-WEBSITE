@@ -14,11 +14,12 @@ import { NewsSection } from './components/NewsSection';
 import { FooterSection } from './components/FooterSection';
 import { ContactModal } from './components/ContactModal';
 import { DetailModal } from './components/DetailModal';
-import { type NewsArticle, type ProjectItem } from './data/tipicData';
+import { type NewsArticle, type ProjectItem, type ServiceItem } from './data/tipicData';
 
 type DetailState =
   | { type: 'project'; item: ProjectItem }
   | { type: 'article'; item: NewsArticle }
+  | { type: 'service'; item: ServiceItem }
   | null;
 
 export default function App() {
@@ -51,7 +52,9 @@ export default function App() {
         <AdvantagesSection onOpenContact={() => openContact()} />
         <AboutSection onOpenContact={() => openContact()} />
         <ServicesSection
-          onSelectServiceForContact={(serviceTitle) => openContact(serviceTitle)}
+          onInspectService={(service) =>
+            setActiveDetail({ type: 'service', item: service })
+          }
         />
         <ProjectsSection
           onInspectProject={(project) =>
@@ -82,9 +85,13 @@ export default function App() {
       <DetailModal
         detail={activeDetail}
         onClose={() => setActiveDetail(null)}
-        onContactForDetail={(title) => {
+        onContactForDetail={(title, isService) => {
           setActiveDetail(null);
-          openContact(undefined, `Regarding: ${title}`);
+          if (isService) {
+            openContact(title);
+          } else {
+            openContact(undefined, `Regarding: ${title}`);
+          }
         }}
       />
     </div>

@@ -17,10 +17,19 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) =
 
   return (
     <footer>
-      {/* Pre-Footer Indigo Dye CTA Banner */}
-      <section className="relative bg-[#084681] overflow-hidden py-16 lg:py-20">
-        {/* Subtle topographic lines */}
-        <div className="pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true">
+      {/* Pre-Footer Deep Maritime Night CTA Banner */}
+      <section className="relative bg-[#031d38] overflow-hidden py-16 lg:py-20">
+        {/* Subtle nautical grid & topographic lines */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.09]" aria-hidden="true">
           <svg viewBox="0 0 1200 320" className="w-full h-full object-cover" fill="none">
             <path d="M-40 60 Q 300 180 680 70 T 1240 160" stroke="#63c6e4" strokeWidth="1.5" />
             <path d="M-40 140 Q 340 240 720 130 T 1240 220" stroke="#63c6e4" strokeWidth="1.5" />
@@ -39,7 +48,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) =
           <MagneticButton
             type="button"
             onClick={onOpenContact}
-            className="self-start lg:self-auto px-7 py-3.5 rounded-xl bg-white hover:bg-[#f1f4f6] text-[#084681] font-display font-bold text-sm tracking-tight shadow-lg transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#63c6e4] whitespace-nowrap shrink-0"
+            className="self-start lg:self-auto px-7 py-3.5 rounded-none bg-white hover:bg-[#f1f4f6] text-[#084681] font-display font-bold text-sm tracking-tight shadow-lg transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#63c6e4] whitespace-nowrap shrink-0"
           >
             Contact Us
           </MagneticButton>
@@ -47,7 +56,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) =
       </section>
 
       {/* Main Structured Footer */}
-      <div className="bg-[#f7f9fb] border-t border-[#dbdfe2]/80 pt-16 pb-10">
+      <div className="bg-[#f8f9fb] border-t border-[#edf0f3] pt-16 pb-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#dbdfe2]">
             {/* Brand Summary */}
@@ -64,7 +73,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) =
                     scrollToSection('home');
                   }}
                   aria-label="TIPIC Global Maritime Portal"
-                  className="w-9 h-9 rounded-lg border border-[#dbdfe2] bg-white hover:border-[#63c6e4] hover:bg-[#63c6e4] text-[#8197a5] hover:text-white flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-none border border-[#dbdfe2] bg-white hover:border-[#63c6e4] hover:bg-[#63c6e4] text-[#8197a5] hover:text-white flex items-center justify-center transition-colors"
                 >
                   <Globe className="w-4 h-4" aria-hidden="true" />
                 </a>
@@ -75,7 +84,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) =
                     scrollToSection('services');
                   }}
                   aria-label="TIPIC Marine Services"
-                  className="w-9 h-9 rounded-lg bg-[#63c6e4] hover:bg-[#4db7d8] text-white flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-none bg-[#63c6e4] hover:bg-[#4db7d8] text-white flex items-center justify-center transition-colors"
                 >
                   <Linkedin className="w-4 h-4" aria-hidden="true" />
                 </a>
@@ -86,7 +95,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) =
                     scrollToSection('projects');
                   }}
                   aria-label="TIPIC Port Coverage"
-                  className="w-9 h-9 rounded-lg border border-[#dbdfe2] bg-white hover:border-[#63c6e4] hover:bg-[#63c6e4] text-[#8197a5] hover:text-white flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-none border border-[#dbdfe2] bg-white hover:border-[#63c6e4] hover:bg-[#63c6e4] text-[#8197a5] hover:text-white flex items-center justify-center transition-colors"
                 >
                   <Compass className="w-4 h-4" aria-hidden="true" />
                 </a>

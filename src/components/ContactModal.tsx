@@ -92,7 +92,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-[#dbdfe2] overflow-hidden my-8"
+            className="relative w-full max-w-2xl rounded-none bg-white shadow-2xl border border-[#dbdfe2] overflow-hidden my-8"
           >
             {/* Modal Header */}
             <div className="bg-[#084681] px-6 py-5 flex items-center justify-between gap-4 text-white">
@@ -108,7 +108,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 type="button"
                 onClick={handleResetAndClose}
                 aria-label="Close contact dialog"
-                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-none bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -134,7 +134,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                   <a
                     href="tel:+21671950741"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#dbdfe2] text-sm font-semibold text-[#084681] hover:border-[#63c6e4]"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none border border-[#dbdfe2] text-sm font-semibold text-[#084681] hover:border-[#63c6e4]"
                   >
                     <PhoneCall className="w-4 h-4 text-[#63c6e4]" aria-hidden="true" />
                     Call Duty Desk: +216 71 950 741
@@ -142,7 +142,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   <button
                     type="button"
                     onClick={handleResetAndClose}
-                    className="px-6 py-2.5 rounded-xl bg-[#63c6e4] hover:bg-[#4db7d8] text-white font-display font-semibold text-sm cursor-pointer"
+                    className="px-6 py-2.5 rounded-none bg-[#63c6e4] hover:bg-[#4db7d8] text-white font-display font-semibold text-sm cursor-pointer"
                   >
                     Done
                   </button>
@@ -309,7 +309,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setForm({ ...form, urgency: 'urgent-24-7' })}
-                      className={`py-2.5 px-3 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                      className={`py-2.5 px-3 rounded-none text-xs font-semibold border transition-colors cursor-pointer ${
                         form.urgency === 'urgent-24-7'
                           ? 'bg-[#084681] text-white border-[#084681]'
                           : 'bg-white text-[#8197a5] border-[#dbdfe2] hover:border-[#63c6e4]'
@@ -320,7 +320,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setForm({ ...form, urgency: 'standard' })}
-                      className={`py-2.5 px-3 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                      className={`py-2.5 px-3 rounded-none text-xs font-semibold border transition-colors cursor-pointer ${
                         form.urgency === 'standard'
                           ? 'bg-[#084681] text-white border-[#084681]'
                           : 'bg-white text-[#8197a5] border-[#dbdfe2] hover:border-[#63c6e4]'
@@ -362,13 +362,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     <button
                       type="button"
                       onClick={handleResetAndClose}
-                      className="px-4 py-2.5 rounded-xl border border-[#dbdfe2] text-sm font-medium text-[#8197a5] hover:text-[#084681] cursor-pointer"
+                      className="px-4 py-2.5 rounded-none border border-[#dbdfe2] text-sm font-medium text-[#8197a5] hover:text-[#084681] cursor-pointer"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
-                      className="px-6 py-2.5 rounded-xl bg-[#63c6e4] hover:bg-[#4db7d8] text-white font-display font-semibold text-sm shadow-sm cursor-pointer transition-colors"
+                      className="px-6 py-2.5 rounded-none bg-[#63c6e4] hover:bg-[#4db7d8] text-white font-display font-semibold text-sm shadow-sm cursor-pointer transition-colors"
                     >
                       Submit Dispatch Request
                     </button>

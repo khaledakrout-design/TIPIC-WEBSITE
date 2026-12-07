@@ -120,11 +120,22 @@ export const TipicLogo: React.FC<TipicLogoProps> = ({ variant = 'header', classN
 
   if (variant === 'header') {
     return (
-      <div className={`inline-flex items-center gap-2.5 shrink-0 ${className}`}>
-        <TipicShieldSvg className="w-9 h-10 shrink-0" />
-        <span className="font-display font-bold text-lg tracking-tight text-[#084681] whitespace-nowrap shrink-0">
+      <div className={`inline-flex items-center gap-2.5 sm:gap-3 shrink-0 ${className}`}>
+        <TipicShieldSvg className="w-9 h-10 sm:w-10 sm:h-11 shrink-0" />
+        <span className="sm:hidden font-display font-bold text-lg tracking-tight text-[#084681] whitespace-nowrap shrink-0">
           TIPIC
         </span>
+        <div className="hidden sm:flex flex-col leading-[1.15] text-[#084681] shrink-0">
+          <span className="font-display font-semibold text-[10px] tracking-[0.06em] uppercase whitespace-nowrap">
+            Tunisian International
+          </span>
+          <span className="font-display font-semibold text-[10px] tracking-[0.06em] uppercase whitespace-nowrap">
+            Protection &amp; Indemnity
+          </span>
+          <span className="font-display font-semibold text-[10px] tracking-[0.06em] uppercase whitespace-nowrap">
+            Correspondent
+          </span>
+        </div>
       </div>
     );
   }

@@ -4,7 +4,7 @@ export interface AdvantageItem {
   subtitle: string;
   metric: string;
   detail: string;
-  icon: 'clock' | 'anchor' | 'shield' | 'scale';
+  icon: 'lifebuoy' | 'clock' | 'chart' | 'clipboard';
 }
 
 export interface ServiceItem {
@@ -14,7 +14,7 @@ export interface ServiceItem {
   fullDesc: string;
   deliverables: string[];
   responseTime: string;
-  icon: 'claims' | 'survey' | 'medical' | 'pollution';
+  icon: 'pollution' | 'medical' | 'stowaway' | 'survey';
 }
 
 export interface ProjectItem {
@@ -53,7 +53,9 @@ export interface TestimonialItem {
   role: string;
   organization: string;
   initials: string;
+  avatar: string;
   rating: number;
+  featured?: boolean;
 }
 
 export interface NewsArticle {
@@ -70,12 +72,24 @@ export interface NewsArticle {
 
 export const IMAGES = {
   heroOriginalVessel: '/src/assets/images/hero_original_vessel.jpg',
+  aboutAerialTug: '/src/assets/images/about_aerial_tug.jpg',
+  aboutVerticalDeck: '/src/assets/images/about_vertical_deck.jpg',
+  projPortStarboard: '/src/assets/images/proj_port_starboard.jpg',
+  projSunsetDeck: '/src/assets/images/proj_sunset_deck_clean.jpg',
+  projStormBow: '/src/assets/images/proj_storm_bow.jpg',
+  faqPortGolden: '/src/assets/images/faq_port_golden.jpg',
   heroVessel: '/src/assets/images/hero_container_vessel_1796504916488.jpg',
   shipBow: '/src/assets/images/ship_bow_containers_1796504916611.jpg',
   portSunset: '/src/assets/images/port_terminal_sunset_1796504916974.jpg',
   teamAli: '/src/assets/images/team_surveyor_ali_1796504917561.jpg',
   teamSami: '/src/assets/images/team_founder_sami_1796504917712.jpg',
   teamMolka: '/src/assets/images/team_consultant_molka_1796504918910.jpg',
+  avatarPorter: '/src/assets/images/avatar_porter.jpg',
+  avatarSmith: '/src/assets/images/avatar_smith.jpg',
+  avatarMarchand: '/src/assets/images/avatar_marchand.jpg',
+  newsBowSunset: '/src/assets/images/news_bow_sunset.jpg',
+  newsAerialQuay: '/src/assets/images/news_aerial_quay.jpg',
+  newsBlueContainers: '/src/assets/images/news_blue_containers.jpg',
 } as const;
 
 export const TUNISIAN_PORTS = [
@@ -91,114 +105,114 @@ export const TUNISIAN_PORTS = [
 
 export const ADVANTAGES: AdvantageItem[] = [
   {
-    id: 'rapid-response',
-    title: '24/7 Rapid Response',
-    subtitle: 'Immediate dispatch day and night across all Tunisian commercial ports.',
+    id: 'maritime-safety',
+    title: 'Maritime Safety',
+    subtitle: 'Protecting ships and crews across Tunisia.',
+    metric: 'All 8 Tunisian commercial and oil terminals covered',
+    detail:
+      'Immediate operational coordination with harbour masters, OMMP officials, and maritime safety inspectors across Rades, La Goulette, Bizerte, Sousse, Sfax, Gabes, Skhira, and Zarzis.',
+    icon: 'lifebuoy',
+  },
+  {
+    id: 'assistance-24-7',
+    title: '24/7 Assistance',
+    subtitle: 'Rapid response in all ports.',
     metric: 'Under 45 min boarding mobilization in Rades & La Goulette',
     detail:
       'Our duty officers and marine surveyors operate around the clock, ensuring immediate attendance on board before critical evidence or operational windows are lost.',
     icon: 'clock',
   },
   {
-    id: 'local-expertise',
-    title: 'Local Port Expertise',
-    subtitle: 'Deep operational familiarity with port authorities, customs, and maritime courts.',
-    metric: 'All 8 Tunisian commercial and oil terminals covered',
-    detail:
-      'From Rades container berths to Skhira hydrocarbon jetties, TIPIC coordinates directly with harbour masters, OMMP officials, and local maritime counsel.',
-    icon: 'anchor',
-  },
-  {
-    id: 'claims-handling',
-    title: 'Comprehensive Claims Handling',
-    subtitle: 'End-to-end management of cargo, hull, crew, and third-party liability matters.',
+    id: 'trusted-expertise',
+    title: 'Trusted Expertise',
+    subtitle: 'Precise solutions for every maritime emergency.',
     metric: 'Full evidentiary reporting within 24 hours of survey',
     detail:
-      'We handle every stage of P&I claims: witness interviews, joint surveys, letter of undertaking (LOU) negotiations, and amicable settlement drafting.',
-    icon: 'shield',
+      'End-to-end management of cargo, hull, crew, and third-party liability matters: witness interviews, joint surveys, LOU negotiations, and amicable settlement drafting.',
+    icon: 'chart',
   },
   {
-    id: 'legal-support',
-    title: 'Legal & Technical Support',
-    subtitle: 'Preventive risk mitigation and rapid crisis containment with specialist lawyers.',
+    id: 'prevent-and-act',
+    title: 'Prevent & Act',
+    subtitle: 'Support before and during crises.',
     metric: 'Bilingual French, English & Arabic admiralty reporting',
     detail:
       'Our integrated legal and technical desk protects shipowners and P&I Clubs against vessel arrest, excessive port fines, and disputed cargo shortages.',
-    icon: 'scale',
+    icon: 'clipboard',
   },
 ];
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'claims',
-    title: 'P&I Claims Handling',
-    shortDesc: 'Swift investigation, LOU coordination, and defense of shipowner liabilities.',
+    id: 'pollution',
+    title: 'Pollution Response',
+    shortDesc: 'Rapid intervention in case of marine pollution.',
     fullDesc:
-      'Comprehensive representation for International Group P&I Clubs and fixed-premium insurers covering cargo damage, berth collisions, stevedore injuries, and customs penalties.',
+      'Immediate mobilization during bunker spills, bilge discharge allegations, or grounding casualties to protect the marine environment, manage MARPOL compliance, and limit shipowner liability.',
     deliverables: [
-      'Letter of Undertaking (LOU) & security negotiation',
-      'Cargo shortage & contamination claim defense',
-      'Port authority & customs fine mitigation',
-      'Vessel arrest prevention and release coordination',
+      'Anti-pollution contractor & containment boom mobilization',
+      'Joint sampling & accredited laboratory chain-of-custody',
+      'Towage, salvage & wreck removal local liaison',
+      'Direct coordination with ANPE & Coast Guard authorities',
     ],
-    responseTime: 'Immediate duty assignment · 24/7',
-    icon: 'claims',
-  },
-  {
-    id: 'surveys',
-    title: 'Marine Surveys & Inspections',
-    shortDesc: 'Technical hatch, draft, bunker, and damage surveys with court-ready reports.',
-    fullDesc:
-      'Independent master mariners and chief engineers conduct joint and unilateral surveys using calibrated instrumentation and structured photographic evidence.',
-    deliverables: [
-      'On-hire / off-hire condition & bunker surveys',
-      'Cargo pre-loading, outturn & hatch-cover tightness tests',
-      'Hull, machinery & FFO (fixed/floating object) damage assessments',
-      'Draft surveys and bulk cargo weight verification',
-    ],
-    responseTime: 'On-site attendance within 45–90 mins',
-    icon: 'survey',
+    responseTime: 'Priority emergency mobilization · 24/7',
+    icon: 'pollution',
   },
   {
     id: 'medical',
-    title: 'Crew & Medical Assistance',
-    shortDesc: 'Emergency crew disembarkation, hospitalization, repatriation, and stowaway care.',
+    title: 'Medical Assistance',
+    shortDesc: 'Emergency evacuation and medical care.',
     fullDesc:
-      'Dedicated port medical liaison ensuring rapid shore-side clinic admission, specialist care in Tunis or coastal cities, and seamless crew repatriation formalities.',
+      'Dedicated port medical liaison ensuring rapid shore-side clinic admission, offshore medevac coordination, specialist care in Tunis or coastal cities, and seamless crew repatriation.',
     deliverables: [
-      'Emergency medevac & shore clinic coordination',
-      'Stowaway investigation, guarding & repatriation',
-      'Crew immigration clearance & consular support',
-      '24/7 welfare monitoring and hospital billing audit',
+      'Emergency medevac & shore clinic admission',
+      'Hospitalization monitoring & medical billing audit',
+      'Crew immigration clearance & consular coordination',
+      'Fit-to-travel clearance & urgent flight repatriation',
     ],
     responseTime: 'Ambulance & port pass cleared in < 1 hour',
     icon: 'medical',
   },
   {
-    id: 'pollution',
-    title: 'Pollution & Salvage Support',
-    shortDesc: 'Rapid containment liaison, MARPOL compliance, and casualty response coordination.',
+    id: 'stowaways',
+    title: 'Stowaway Management',
+    shortDesc: 'Comprehensive handling of stowaway cases.',
     fullDesc:
-      'Immediate mobilization during bunker spills, bilge discharge allegations, or grounding casualties to protect the marine environment and limit owner exposure.',
+      'End-to-end representation for shipowners and P&I Clubs covering stowaway interviewing, biometric verification, port guarding, immigration clearance, and lawful repatriation.',
     deliverables: [
-      'Anti-pollution contractor & boom mobilization',
-      'Joint sampling & accredited laboratory chain-of-custody',
-      'Towage, salvage & wreck removal local liaison',
-      'Direct coordination with ANPE & Coast Guard authorities',
+      'Immediate on-board interview & identity investigation',
+      '24/7 shore-side and gangway security coordination',
+      'Consular emergency travel documents & exit visas',
+      'Statutory customs & carrier fine mitigation defense',
     ],
-    responseTime: 'Priority emergency mobilization 24/7',
-    icon: 'pollution',
+    responseTime: 'Immediate duty officer attendance · 24/7',
+    icon: 'stowaway',
+  },
+  {
+    id: 'surveys',
+    title: 'Surveys & Inspections',
+    shortDesc: 'Technical inspections and expert reports.',
+    fullDesc:
+      'Independent master mariners and chief engineers conduct joint and unilateral condition, cargo, bunker, draft, and hull damage surveys with court-ready evidentiary reporting.',
+    deliverables: [
+      'On-hire / off-hire condition & bunker quantity surveys',
+      'Cargo pre-loading, outturn & hatch-cover tightness tests',
+      'Hull, machinery & FFO damage assessments',
+      'Draft surveys and bulk cargo tonnage verification',
+    ],
+    responseTime: 'On-site attendance within 45–90 mins',
+    icon: 'survey',
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'proj-1',
-    category: 'Marine Surveys',
-    title: 'Inspection & Reporting',
+    category: 'Port Operations',
+    title: 'Cargo Outturn & Seal Audit',
     port: 'Port of Rades',
     year: '2026',
-    image: IMAGES.heroVessel,
+    image: IMAGES.projPortStarboard,
     imagePosition: 'center center',
     summary:
       'Coordinated an urgent joint outturn survey for 140 refrigerated and dry cargo units following heavy Mediterranean swell encountered en route to Rades.',
@@ -207,29 +221,29 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-2',
-    category: 'Casualty & Hull',
-    title: 'Berth Contact & FFO Defense',
+    category: 'Marine Surveys',
+    title: 'Inspection & Reporting',
     port: 'Port of La Goulette',
     year: '2026',
-    image: IMAGES.shipBow,
-    imagePosition: 'center 35%',
+    image: IMAGES.projSunsetDeck,
+    imagePosition: 'center center',
     summary:
-      'Represented an international P&I Club after a container feeder experienced tug-line parting during strong crosswinds at berth.',
+      'Independent master mariners conducted an expedited hatch-cover, cargo stowage, and bunker condition survey for a Mediterranean container feeder.',
     outcome:
-      'Secured immediate Club LOU acceptance by port authorities, enabling the vessel to sail on schedule with zero off-hire delay.',
+      'Issued complete court-ready photographic documentation within 12 hours, shielding the shipowner from disputed outturn claims.',
   },
   {
     id: 'proj-3',
-    category: 'Port Operations',
-    title: 'Bulk Terminal Draft & Hold Survey',
+    category: 'Casualty & Hull',
+    title: 'Berth Contact & FFO Defense',
     port: 'Port of Sfax',
     year: '2025',
-    image: IMAGES.portSunset,
-    imagePosition: 'center 60%',
+    image: IMAGES.projStormBow,
+    imagePosition: 'center center',
     summary:
-      'Executed continuous 72-hour grain discharge monitoring, independent draft checks, and moisture sampling at Sfax bulk terminal.',
+      'Represented an international P&I Club after a container vessel experienced tug-line parting during strong crosswinds at berth.',
     outcome:
-      'Verified bill-of-lading tonnage within 0.15% tolerance and resolved stevedore shortage allegations amicably on site.',
+      'Secured immediate Club LOU acceptance by port authorities, enabling the vessel to sail on schedule with zero off-hire delay.',
   },
   {
     id: 'proj-4',
@@ -237,8 +251,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Bunker Hose Containment & Sampling',
     port: 'Port of Bizerte',
     year: '2025',
-    image: IMAGES.shipBow,
-    imagePosition: 'center bottom',
+    image: IMAGES.projSunsetDeck,
+    imagePosition: 'center top',
     summary:
       'Mobilized containment booms and independent laboratory chemists within 40 minutes of a minor manifold weep during bunkering operations.',
     outcome:
@@ -250,8 +264,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Urgent Medevac & Repatriation',
     port: 'Port of Sousse',
     year: '2026',
-    image: IMAGES.portSunset,
-    imagePosition: 'center 25%',
+    image: IMAGES.projPortStarboard,
+    imagePosition: 'right center',
     summary:
       'Arranged offshore launch transfer, private cardiac clinic admission, and diplomatic repatriation for a senior deck officer.',
     outcome:
@@ -263,8 +277,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Multi-Jurisdiction Stowaway Resolution',
     port: 'Port of Zarzis',
     year: '2025',
-    image: IMAGES.heroVessel,
-    imagePosition: 'left center',
+    image: IMAGES.projStormBow,
+    imagePosition: 'center 35%',
     summary:
       'Managed shore-side security, biometric verification, and embassy travel documentation for two undocumented stowaways.',
     outcome:
@@ -283,7 +297,7 @@ export const FAQS: FaqItem[] = [
     id: 'faq-2',
     question: 'Are you available 24/7?',
     answer:
-      'Yes. Our emergency duty desk operates day and night, 365 days a year. A senior correspondent and local surveyor are always on standby to mobilize immediately to any Tunisian port or anchorage.',
+      'Yes. Our team operates day and night to respond quickly in all Tunisian ports, whatever the emergency.',
   },
   {
     id: 'faq-3',
@@ -335,10 +349,11 @@ export const TESTIMONIALS: TestimonialItem[] = [
     id: 'test-1',
     quote:
       'Rapid intervention and exemplary coordination. TIPIC managed the berth incident at Rades with complete professionalism, transparent reporting, and swift authority liaison.',
-    author: 'Victoria Porter',
+    author: 'Victor Porter',
     role: 'Senior Claims Director',
     organization: 'EuroMed P&I Mutual',
     initials: 'VP',
+    avatar: IMAGES.avatarPorter,
     rating: 5,
   },
   {
@@ -349,7 +364,9 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: 'Fleet Marine Superintendent',
     organization: 'NorthStar Maritime Lines',
     initials: 'RS',
+    avatar: IMAGES.avatarSmith,
     rating: 5,
+    featured: true,
   },
   {
     id: 'test-3',
@@ -359,7 +376,8 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: 'Head of Hull & P&I Claims',
     organization: 'Atlantic Marine Assurance',
     initials: 'HM',
-    rating: 5,
+    avatar: IMAGES.avatarMarchand,
+    rating: 4,
   },
 ];
 
@@ -377,7 +395,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       'Working closely with the Harbour Master and Tunisian Coast Guard, our team ensured preventive absorbent booms were deployed without halting adjacent berth traffic. Independent oil-fingerprinting samples confirmed zero bunker leakage from the insured vessel.',
       'Thanks to transparent chain-of-custody documentation delivered the same afternoon, port authorities cleared the vessel for departure on schedule, sparing the owner costly off-hire exposure.',
     ],
-    image: IMAGES.shipBow,
+    image: IMAGES.newsBowSunset,
     imagePosition: 'center center',
   },
   {
@@ -393,7 +411,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       'Masters and ship agents must ensure container seal numbers, gross verified mass (VGM), and dangerous goods declarations match the electronic bill of lading at least 24 hours prior to pilot boarding.',
       'TIPIC recommends immediate surveyor attendance whenever broken seals or weight discrepancies are observed at discharge, allowing joint protocols to be signed prior to customs inspection.',
     ],
-    image: IMAGES.heroVessel,
+    image: IMAGES.newsAerialQuay,
     imagePosition: 'center center',
   },
   {
@@ -409,7 +427,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       'Our multilingual coordinators maintain direct priority agreements with accredited private clinics in Tunis and Carthage, guaranteeing rapid ambulance transfer, hospital admission, and consular assistance for passengers and crew alike.',
       'P&I Clubs covering passenger lines now benefit from a single 24/7 point of contact covering medical logistics, shore-excursion incident investigation, and local legal representation.',
     ],
-    image: IMAGES.portSunset,
-    imagePosition: 'center 35%',
+    image: IMAGES.newsBlueContainers,
+    imagePosition: 'center center',
   },
 ];
