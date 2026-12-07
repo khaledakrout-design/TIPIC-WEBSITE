@@ -1,0 +1,6 @@
+{
+  "name": "TIPIC — Tunisian International Protection & Indemnity Correspondent",
+  "description": "Premier specialist in maritime interest protection, P&I claims handling, marine surveys, and 24/7 local port assistance across all Tunisian ports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
